@@ -4,6 +4,7 @@
   import { getTheme } from "$lib/theme/themeUtils";
   import type { CommandItem, CommandPaletteProps } from "$lib/types";
   import clsx from "clsx";
+  import { tick } from "svelte";
   import { commandPalette } from "./theme";
 
   const styles = commandPalette();
@@ -122,8 +123,9 @@
     size="md"
     {placeholder}
     bind:value={search}
-    oninput={() => {
+    oninput={async () => {
       selectedIndex = 0;
+      await tick();
       scrollToSelected();
     }}
     classes={{ input: styles.search({ class: clsx(theme?.search, classes?.search) }) }}

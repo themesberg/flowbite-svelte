@@ -31,7 +31,7 @@ test("CommandPalette ignores mouse entry until the mouse moves", async ({ page }
   await expect(input).toHaveAttribute("aria-activedescendant", "save");
 });
 
-test("CommandPalette selects the first match when the search changes", async ({ page }) => {
+test("CommandPalette selects and reveals the first match when the search changes", async ({ page }) => {
   await page.goto("/docs-examples/extend/command-palette");
   await page.getByRole("button", { name: "Open Command Palette" }).click();
   await page.mouse.move(0, 0);
@@ -41,6 +41,14 @@ test("CommandPalette selects the first match when the search changes", async ({ 
   await input.fill("theme");
   await expect(input).toHaveAttribute("aria-activedescendant", "theme-light");
   await expect(page.getByRole("option", { selected: true })).toHaveId("theme-light");
+
+  // Clearing the filter brings back a first option that wasn't in the scrolled list.
+  await input.fill("o");
+  for (let i = 0; i < 8; i++) await input.press("ArrowDown");
+  await expect(page.getByRole("option").first()).not.toBeInViewport();
+  await input.press("Backspace");
+  await expect(input).toHaveAttribute("aria-activedescendant", "new-file");
+  await expect(page.getByRole("option", { selected: true })).toBeInViewport();
 });
 
 // Kanban
