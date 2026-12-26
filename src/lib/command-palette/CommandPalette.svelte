@@ -122,6 +122,10 @@
     size="md"
     {placeholder}
     bind:value={search}
+    oninput={() => {
+      selectedIndex = 0;
+      scrollToSelected();
+    }}
     classes={{ input: styles.search({ class: clsx(theme?.search, classes?.search) }) }}
     autofocus
     role="combobox"
@@ -142,7 +146,7 @@
           class={styles.item({ selected: index === selectedIndex, class: clsx(theme?.item, classes?.item) })}
           onclick={() => selectItem(item)}
           onkeydown={(e) => e.key === "Enter" && selectItem(item)}
-          onmouseenter={() => (selectedIndex = index)}
+          onmousemove={() => (selectedIndex = index)}
           tabindex="-1"
         >
           <div class="flex items-center gap-3">
