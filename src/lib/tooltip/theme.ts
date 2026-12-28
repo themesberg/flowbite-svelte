@@ -9,7 +9,7 @@ export const tooltip = tv({
     type: {
       light: "bg-white text-gray-800 dark:bg-white dark:text-gray-800 border border-gray-200 dark:border-gray-200",
       auto: "bg-white text-gray-800 dark:bg-gray-800 dark:text-white border border-gray-200 dark:border-gray-700",
-      dark: "bg-gray-800 text-white dark:bg-gray-800 dark:text-white dark:border dark:border-gray-700",
+      dark: "bg-gray-800 text-white border border-gray-700 dark:bg-gray-800 dark:text-white dark:border-gray-700",
       custom: ""
     },
     color: {
